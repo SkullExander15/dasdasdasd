@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Chat</title>
+  <style>
+    body {
+      background: #111;
+      color: #fff;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      margin: 0;
+    }
+    #chat {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+    #chat div {
+      margin: 5px 0;
+      background: #222;
+      padding: 8px 12px;
+      border-radius: 5px;
+      max-width: 70%;
+    }
+    #chat .user1 { align-self: flex-start; background: #444; }
+    #chat .user2 { align-self: flex-end; background: #28a745; color: white; }
+
+    form {
+      display: flex;
+      padding: 10px;
+      background: #222;
+    }
+    select, input, button {
+      margin-right: 5px;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+    }
+    input { flex: 1; }
+    button { background: #28a745; color: white; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="chat"></div>
+  <form id="chatForm">
+    <select id="user">
+      <option value="user1">💀 User 1</option>
+      <option value="user2">🐇 User 2</option>
+    </select>
+    <input id="message" placeholder="Type a message..." autocomplete="off" />
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('chatForm')
+    const chat = document.getElementById('chat')
+    const user = document.getElementById('user')
+    const message = document.getElementById('message')
+
+    form.addEventListener('submit', e => {
+      e.preventDefault()
+      if (message.value.trim() === '') return
+
+      const msgDiv = document.createElement('div')
+      msgDiv.textContent = message.value
+      msgDiv.classList.add(user.value)
+
+      chat.appendChild(msgDiv)
+      chat.scrollTop = chat.scrollHeight
+      message.value = ''
+    })
+  </script>
+</body>
+</html>
+
